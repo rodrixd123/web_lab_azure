@@ -4,18 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clasificador de Ferretería</title>
-  <link rel="stylesheet" href="C:\Users\Alumno\Documents\WEBLAB\static\styles.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script>
+    // Mostrar vista previa local antes de enviar
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        const preview = document.getElementById('preview');
+        preview.src = reader.result;
+        preview.style.display = 'block';
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
 </head>
 <body>
   <div class="container">
-    <h1>Clasificador de Ferretería</h1>
+    <h1>🔍 Clasificador de Ferretería</h1>
     <p class="subtitle">Sube una imagen y descubre de qué tipo de herramienta se trata.</p>
 
-    <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
       <label for="image" class="file-label">Seleccionar imagen</label>
-      <input id="image" type="file" name="image" accept="image/*" required>
+      <input id="image" type="file" name="image" accept="image/*" required onchange="previewImage(event)">
       <button type="submit" class="btn">🔮 Predecir</button>
     </form>
+
+    <!-- Vista previa local -->
+    {% if image_preview %}
+      <img id="preview" src="data:image/jpeg;base64,{{ image_preview }}" class="preview-img">
+    {% else %}
+      <img id="preview" style="display:none;" class="preview-img">
+    {% endif %}
+
+    <!-- Resultado de predicción -->
+    {% if result %}
+      <div class="result-card">
+        <h2>Resultado de la predicción:</h2>
+        <p><strong>Etiqueta:</strong> {{ result.tag }}</p>
+        <p><strong>Probabilidad:</strong> {{ result.prob }}%</p>
+      </div>
+    {% endif %}
   </div>
 </body>
 </html>

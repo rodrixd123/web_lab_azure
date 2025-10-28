@@ -1,79 +1,158 @@
-/* 🎨 Estilo general */
+/* === 🌌 Fondo y fuente principal === */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: black;
-  color: #fff;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 30%, #0d1b2a, #000814 60%, #001d3d);
+  color: #e0e8ff;
   margin: 0;
   padding: 0;
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
-/* 📦 Contenedor principal */
+/* 🌠 Efecto de estrellas animadas */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  opacity: 0.15;
+  animation: starsMove 40s linear infinite;
+  z-index: 0;
+}
+
+@keyframes starsMove {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* === 🌌 Contenedor principal === */
 .container {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+  background: rgba(15, 25, 45, 0.7);
+  border: 1px solid rgba(80, 120, 255, 0.4);
+  backdrop-filter: blur(12px);
   padding: 40px;
   border-radius: 20px;
   text-align: center;
   width: 90%;
-  max-width: 400px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+  box-shadow: 0 0 25px rgba(0, 128, 255, 0.3), inset 0 0 15px rgba(0, 128, 255, 0.1);
+  transition: transform 0.4s ease;
 }
 
-/* 🏷️ Título */
+.container:hover {
+  transform: scale(1.02);
+}
+
+/* === Título === */
 h1 {
   font-size: 1.8rem;
-  margin-bottom: 10px;
-  color: #ffffff;
+  background: linear-gradient(90deg, #00e1ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(0, 195, 255, 0.4);
+  margin-bottom: 8px;
 }
 
-/* 📄 Subtítulo */
+/* Subtítulo */
 .subtitle {
   font-size: 0.95rem;
   margin-bottom: 25px;
-  opacity: 0.9;
+  opacity: 0.8;
 }
 
-/* 📁 Input de archivo */
+/* === Botones e inputs === */
 input[type="file"] {
   display: none;
 }
 
-/* 📎 Etiqueta personalizada del input */
 .file-label {
   display: inline-block;
-  background-color: #ffffff;
-  color: #0078d7;
-  padding: 10px 20px;
-  border-radius: 8px;
+  background: linear-gradient(90deg, #00b4d8, #0078d7);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
   cursor: pointer;
   font-weight: bold;
+  letter-spacing: 0.5px;
   transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 180, 255, 0.4);
 }
 
 .file-label:hover {
-  background-color: #e0e0e0;
+  background: linear-gradient(90deg, #7b2ff7, #00e1ff);
+  box-shadow: 0 0 20px rgba(123, 47, 247, 0.6);
 }
 
-/* 🔮 Botón */
 .btn {
   display: block;
   width: 100%;
   margin-top: 20px;
-  padding: 12px;
+  padding: 14px;
   font-size: 1rem;
-  color: white;
-  background-color: #0078d7;
+  color: #fff;
+  background: linear-gradient(90deg, #7b2ff7, #00e1ff);
   border: none;
-  border-radius: 10px;
+  border-radius: 30px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 180, 255, 0.3);
 }
 
 .btn:hover {
-  background-color: #005a9e;
-  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+/* === Imagen previa === */
+.preview-img {
+  display: block;
+  margin: 25px auto 10px auto;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 200, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.3);
+}
+
+/* === Resultado === */
+.result-card {
+  margin-top: 25px;
+  background: rgba(15, 25, 45, 0.8);
+  border: 1px solid rgba(80, 120, 255, 0.3);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 0 15px rgba(0, 128, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.result-card:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+.result-card h2 {
+  color: #9bf6ff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(155, 246, 255, 0.6);
+}
+
+.result-card p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* === Animación sutil de resplandor en los resultados === */
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #00e1ff, 0 0 10px #7b2ff7; }
+  50% { text-shadow: 0 0 15px #7b2ff7, 0 0 30px #00e1ff; }
+  100% { text-shadow: 0 0 5px #00e1ff, 0 0 10px #7b2ff7; }
+}
+
+.result-card p strong {
+  animation: glow 3s ease-in-out infinite;
 }
