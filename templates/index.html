@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificador de Ferretería</title>
+  <link rel="stylesheet" href="C:\Users\Alumno\Documents\WEBLAB\static\styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Clasificador de Ferretería</h1>
+    <p class="subtitle">Sube una imagen y descubre de qué tipo de herramienta se trata.</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+      <label for="image" class="file-label">Seleccionar imagen</label>
+      <input id="image" type="file" name="image" accept="image/*" required>
+      <button type="submit" class="btn">🔮 Predecir</button>
+    </form>
+  </div>
+</body>
+</html>
